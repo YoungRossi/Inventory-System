@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { toast } from 'sonner'
 import axios from 'axios'
 import computerType from '../../assets/computerType.avif'
+import BgCoverImg from '../../assets/BgCoverImg.png'
 
 import { InputField } from './InputField'
 import { InputSelectField } from './InputSelectField'
@@ -96,17 +97,22 @@ export function CatalogueSelect(){
         <>
         {!btnClicked ? (
             <>
-            <div className="flex flex-col w-full shadow-lg shadow-gray-400 rounded-md bg-white gap-1 p-3">
-            <div className="flex gap-2">
+            <div className="flex flex-col w-full shadow-lg shadow-gray-400 rounded-lg bg-white">
+            <div className="flex gap-2 w-full p-2 bg-cover bg-center bg-no-repeat rounded-t-lg"
+                style={{
+                    backgroundImage:`url(${BgCoverImg})`
+                }}
+            >
                 <BsDatabaseAdd className="text-[30px] md:text-[25px] text-blue-600"/>
                 <div className="flex flex-col -mt-1" >
-                    <p className=" text-sm md:text-xs font-medium">Device Catalogue</p>
-                    <p className="text-xs md:text-[11px]">Add new device models to the catalogue </p>
+                    <p className=" text-sm md:text-xs font-medium text-black">Device Catalogue</p>
+                    <p className="text-xs md:text-[11px] text-black">Add new device models to the catalogue </p>
                 </div>
             </div>
-
-            <div className="flex mt-3 gap-2 border border-gray-300 rounded-lg p-3 bg-blue-100">
-                <img src={computerType} className="w-40 h-40"/>
+                
+            <div className='px-3 pb-3'>
+                <div className="flex mt-3 gap-2 border border-gray-300 rounded-lg p-3 bg-blue-100">
+                <img src={computerType} className="w-[45%] h-[45%]"/>
                 <div className="flex flex-col gap-2 mt-3 md:mt-0">
                     
                     <div className='flex gap-1'><SiDell className='text-[23px] md:text-[16px]'/><p className="text-xs md:text-[11px]"> Optiplex 7010 </p></div> 
@@ -116,6 +122,8 @@ export function CatalogueSelect(){
                      <div className='flex gap-1'><BsWindows className='text-[20px] md:text-[16px]'/><p className="text-xs md:text-[11px]">Windows 11</p></div>
                 </div>
             </div>
+            </div>
+            
 
         </div>
 
@@ -124,7 +132,7 @@ export function CatalogueSelect(){
         </>
         ):(
             <div className="flex flex-col w-full shadow-lg shadow-gray-700 rounded-md gap-2 bg-white">
-                <div className="flex mt-2 gap-2 ml-2">
+                <div className="flex mt-2 gap-2 ml-2 border-b border-gray-200">
                     <BsDatabaseAdd className="text-[30px] text-blue-600 "/>
                     <div className="flex flex-col -mt-1" >
                         <p className=" text-sm font-medium">Device Catalogue</p>

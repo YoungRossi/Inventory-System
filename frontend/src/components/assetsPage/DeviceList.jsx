@@ -16,6 +16,8 @@ import { IoBarcodeSharp } from "react-icons/io5"
 import DesktopIcon from '../../assets/Workstation.png'
 import PrinterIcon from '../../assets/Print.png'
 import LaptopIcon from '../../assets/LaptopIcon.png'
+import BgCoverImg from '../../assets/BgCoverImg.png'
+import DatabaseSearchIcon from '../../assets/DatabaseSearchIcon.png'
 
 
 
@@ -129,16 +131,19 @@ export function DeviceList({ refreshAssets }) {
             >
 
                 {/* Header */}
-                <div className="flex gap-1 border-b border-gray-200 bg-white rounded-t-md px-2 py-1 items-center ">
+                <div className="flex gap-1 border-b border-gray-200 bg-white rounded-t-md px-2 py-1 items-center bg-cover bg-center bg-no-repeat"
+                     style={{
+                        backgroundImage: `url(${BgCoverImg})`
+                     }}   >
 
-                    <BsDatabaseAdd className="text-[30px] text-blue-700" />
+                    <img src={DatabaseSearchIcon} className="w-8 h-8"/>
 
                     <div className="flex flex-col w-full pb-1">
-                        <p className="font-medium">
+                        <p className="font-medium text-black">
                             Device List
                         </p>
 
-                        <p className="text-[12px] leading-none">
+                        <p className="text-[12px] text-black leading-none">
                             List of devices from the database 
                         </p>
                     </div>
