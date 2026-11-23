@@ -167,22 +167,22 @@ export function DeviceList({
 
                                     return (
                                         <div key={asset._id }
-                                            className="border border-gray-200 h-13 rounded-md flex flex-col gap-1.5 shadow-lg shadow-gray-400"
+                                            className="border border-gray-200 h-13 rounded-md flex flex-col gap-1.5 shadow-lg shadow-gray-400 bg-blue-50 overflow-hidden"
                                         >
                                             <div className="flex leading-tight gap-1 mx-1 mt-1 rounded-b-md">
                                                 <span className="p-0.5 rounded-md">
-                                                        {asset.type === "Computer" ? <PiDesktopTower className="text-[30px]"/> : <PiPrinter className="text-[23px]"/>}
+                                                        {asset.type === "Computer" ? <PiDesktopTower className="text-[30px] text-black"/> : <PiPrinter className="text-[23px] text-black"/>}
                                                 </span>
                                                 
                                                 <div className="text-[9px]">
                                                     <div className="flex flex-col">
-                                                        <p className='text-[12px] font-medium underline leading-tight'>{details?.manufacturer} {details?.model}</p>
-                                                        <p className='text-[10px] italic leading-tight'>{asset.computerName}</p>
+                                                        <p className='text-[12px] text-black font-medium underline leading-tight'>{details?.manufacturer} {details?.model}</p>
+                                                        <p className='text-[10px] text-black italic leading-tight'>{asset.computerName}</p>
                                                     </div>
                                                 </div>
                                             </div>
                                                 
-                                            <div className=" flex border-t border-gray-100 h-6 gap-2 -mt-1 pl-2 bg-blue-100 leading-tight w-full rounded-b-md">
+                                            <div className={`flex border-t border-gray-100 h-6 gap-2 -mt-1 pl-2 bg-blue-200 leading-tight w-full`}>
                                                 <span className=" flex items-center gap-1">
                                                     <FaTags className="text-[12px] text-blue-500" />        
                                                     <p className="text-[12px] text-black leading-tight">{asset.assetTag}</p>
