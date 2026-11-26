@@ -9,7 +9,6 @@ const computerDetailsSchema = new mongoose.Schema({
     memory: { type: String, trim: true },
     storage: { type: String, trim: true },
     operatingSystem: { type: String, trim: true },
-    ipAddress: { type: String, trim: true },
     macAddress: { type: String, trim: true, uppercase: true }
 }, { _id: false })
 
@@ -20,7 +19,6 @@ const printerDetailsSchema = new mongoose.Schema({
     tonerModel: { type: String, trim: true },
     functionality: { type: String, trim: true },
     printColour: { type: String },
-    ipAddress: { type: String, trim: true },
     macAddress: { type: String, trim: true, uppercase: true }
 }, { _id: false })
 

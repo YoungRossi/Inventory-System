@@ -4,6 +4,7 @@ import { DeviceCard } from "../devices/DeviceCard";
 
 import { TbDatabaseSearch } from "react-icons/tb";
 import { PiDesktopTower, PiPrinter } from "react-icons/pi";
+import { RiNetworkFill } from "react-icons/ri";
 import { MdOutlineTabletMac } from "react-icons/md";
 import { FaLaptop, FaTags} from "react-icons/fa";
 import { BsDatabaseAdd } from "react-icons/bs";
@@ -14,73 +15,96 @@ import { IoBarcodeSharp } from "react-icons/io5"
 
 
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import axios from 'axios'
 import { ImBarcode } from "react-icons/im";
 
 
-export function DeviceList({
-    
-}) {
+export function DeviceList({ refreshAssets }) {
 
     const [searchText, setSearchText] = useState("");
-    const [filter, setFilter] = useState("All");
-    const [btn, setBtn] = useState("All");
-    const [isComputer, setIsComputer] = useState('true')
-    const [assets, setAssets] = useState([])
+    const [selectedType, setSelectedType] = useState("All");
+    const [assets, setAssets] = useState([]);
+    const [loading, setLoading] = useState(true);
 
-     useEffect(() => {
-        setFilter("All");
-        setBtn("All");
-        setSearchText("");
-    }, [isComputer]);
 
-   
-    // Update selected category
-    function displayItems(type) {
-        setFilter(type);
-        setBtn(type);
-    }
+    async function getAllAssets() {
 
-    async function getAllAssets(){
-        try{
-            const result = await axios.get('/assets')
-            setAssets(result.data)
-        }catch(err){
-            console.log('Error Retrieving Data: ', err)
+        try {
+
+            const result = await axios.get("/assets");
+
+            setAssets(result.data);
+
+        } catch (err) {
+
+            console.log("Error Retrieving Data: ", err);
+
+        } finally {
+
+            setLoading(false);
+
         }
-        
+
     }
 
-     useEffect(()=>{
-        getAllAssets()
-    },[assets])
+
+    useEffect(() => {
+
+        getAllAssets();
+
+    }, [refreshAssets]);
 
 
-    {/*   
-    const catalogueData = data.filter((device) => {
+    function displayItems(type) {
 
-    const search = searchText.toLowerCase().trim();
+        setSelectedType(type);
 
-    const matchesSearch =
-        device.manufacturer.toLowerCase().includes(search) ||
-        device.model.toLowerCase().includes(search);
+    }
 
-    // Match the device being added
-    const matchesType =
-        isComputer
-            ? device.type === "Computer"
-            : device.type === "Printer";
 
-    // Match selected catalogue category
-    const matchesCategory =
-        filter === "All" ||
-        device.type?.toLowerCase() === filter.toLowerCase() ||
-        device.formFactor?.toLowerCase() === filter.toLowerCase();
+    // Filter assets based on selected category and search input
+    const assetsListData = useMemo(() => {
 
-    return matchesSearch && matchesType && matchesCategory;
-});
-    */}
+        const search = searchText.toLowerCase().trim();
+
+        return assets.filter((asset) => {
+
+            // Get the appropriate nested device details
+            const details = asset.type === "Computer"
+                ? asset.computerDetails
+                : asset.printerDetails;
+
+
+            // Category filtering
+            const matchesType =
+                selectedType === "All" ||
+                asset.type?.toLowerCase() === selectedType.toLowerCase();
+
+
+            // Search filtering
+            const searchableFields = [
+                details?.manufacturer,
+                details?.model,
+                asset.assetTag,
+                asset.serialNo,
+                asset.computerName,
+                asset.printerName,
+                asset.ipAddress
+            ];
+
+            const matchesSearch = searchableFields.some((field) =>
+                String(field ?? "").toLowerCase().includes(search)
+            );
+
+
+            // Both conditions must be satisfied
+            return matchesType && matchesSearch;
+
+        });
+
+    }, [assets, searchText, selectedType]);
+
     return (
         <div
             className=""
@@ -114,6 +138,7 @@ export function DeviceList({
                         placeholder="Search device manufacturer or model..."
                         icon={TbDatabaseSearch}
                         onChange={setSearchText}
+                        value={searchText}
                     />
 
                 </div>
@@ -127,7 +152,7 @@ export function DeviceList({
                             <button
                             onClick={() => displayItems("All")}
                             className={`flex border rounded-4xl font-medium text-xs h-6 items-center gap-1 px-2   ${
-                                btn === "All" ? "bg-blue-400 text-white border-blue-200 hover:scale-100 cursor-default" :
+                                selectedType === "All" ? "bg-blue-400 text-white border-blue-200 hover:scale-100 cursor-default" :
                                  "bg-white border-gray-200 text-blue-400 hover:bg-blue-400 hover:text-white hover:border-blue-400 cursor-pointer"
                             }`}
                         >
@@ -137,7 +162,7 @@ export function DeviceList({
                             <button
                             onClick={() => displayItems("Computer")}
                             className={`flex border rounded-4xl font-medium text-xs h-6 items-center gap-1 px-2  ${
-                                btn === "Computer" ? "bg-blue-400 text-white border-blue-200 hover:scale-100 cursor-default" :
+                                selectedType === "Computer" ? "bg-blue-400 text-white border-blue-200 hover:scale-100 cursor-default" :
                                  "bg-white border-gray-200 text-blue-400 hover:bg-blue-400 hover:text-white hover:border-blue-400 cursor-pointer"
                             }`}
                         >
@@ -148,7 +173,7 @@ export function DeviceList({
                         <button
                             onClick={() => displayItems("Printer")}
                             className={`flex border rounded-4xl font-medium text-xs h-6 items-center gap-1 px-2 ${
-                                btn === "Printer" ? "bg-blue-400 text-white border-blue-200 hover:scale-100 cursor-default" :
+                                selectedType === "Printer" ? "bg-blue-400 text-white border-blue-200 hover:scale-100 cursor-default" :
                                  "bg-white border-gray-200 text-blue-400 hover:bg-blue-400 hover:text-white hover:border-blue-400 cursor-pointer"
                             } `}
                         >
@@ -159,15 +184,16 @@ export function DeviceList({
 
                     <div className="flex flex-col flex-1 min-h-0 overflow-y-auto
                         gap-2 px-2 pb-3">
-                            {assets.length > 0 ? (
-                                assets.map((asset) => {
+                            {assetsListData.length > 0 ? (
+                                assetsListData.map((asset) => {
                                     const details = asset.type === "Computer"
                                         ? asset.computerDetails
                                         : asset.printerDetails;
 
                                     return (
                                         <div key={asset._id }
-                                            className="border border-gray-200 h-13 rounded-md flex flex-col gap-1.5 shadow-lg shadow-gray-400 bg-blue-50 overflow-hidden"
+                                            className="border border-gray-200 h-13 rounded-md flex flex-col gap-1.5 shadow-lg shadow-gray-400 bg-white
+                                            hover:scale-102"
                                         >
                                             <div className="flex leading-tight gap-1 mx-1 mt-1 rounded-b-md">
                                                 <span className="p-0.5 rounded-md">
@@ -182,19 +208,20 @@ export function DeviceList({
                                                 </div>
                                             </div>
                                                 
-                                            <div className={`flex border-t border-gray-100 h-6 gap-2 -mt-1 pl-2 bg-blue-200 leading-tight w-full`}>
+                                            <div className={`flex border-t border-gray-100 h-6 gap-3 -mt-1 pl-2 bg-blue-200 leading-tight w-full`}>
                                                 <span className=" flex items-center gap-1">
                                                     <FaTags className="text-[12px] text-blue-500" />        
                                                     <p className="text-[12px] text-black leading-tight">{asset.assetTag}</p>
-                                                    
                                                 </span>
+                                                
                                                 <span className=" flex items-center gap-1">
-                                                    <IoBarcodeSharp className="text-[12px] text-blue-500" />        
+                                                    <IoBarcodeSharp className="text-[13px] text-blue-500" />        
                                                     <p className="text-[12px] text-black leading-tight">{asset.serialNo}</p>
                                                 </span>
+                                                
                                                 <span className=" flex items-center gap-1">
-                                                    <FaTags className="text-[12px] text-blue-500" />        
-                                                    <p className="text-[12px] text-black leading-tight">{asset.assetTag}</p>
+                                                    <RiNetworkFill className="text-[14px] text-blue-500" />        
+                                                    <p className="text-[clamp(10px,1cqw,12px)] text-black leading-tight">{asset.ipAddress}</p>
                                                 </span>  
                                             </div>
                                             
@@ -206,33 +233,7 @@ export function DeviceList({
                                     <p>There are no assets on list</p>
                                 </div>
                             )}
-                            {/*
-                        {catalogueData.length > 0 ? (
-
-                            catalogueData.map((device) => (
-
-                                <div
-                                    key={device._id}
-                                    onClick={() => setFields(device)}
-                                    className="cursor-pointer"
-                                >
-                                    <DeviceCard
-                                        device={device}
-                                        needFilter={filter !== "All"}
-                                        filter={filter}
-                                    />
-                                </div>
-
-                            ))
-
-                        ) : (
-
-                            <div className="flex flex-1 items-center justify-center text-gray-400 text-sm">
-                                No devices found.
-                            </div>
-
-                        )}
-                        */}
+                            
                     </div>
 
                 </div>

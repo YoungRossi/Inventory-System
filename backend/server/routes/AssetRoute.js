@@ -28,9 +28,9 @@ router.post('/assets', async (req,res)=>{
             status, 
             warrantyDate,
             assignedUser,
-            macAddress,
-            ip,
             institution,
+            ip,
+            macAddress,
             computerDetails,
             printerDetails
         } = req.body
@@ -52,7 +52,7 @@ router.post('/assets', async (req,res)=>{
             warrantyDate,
             assignedUser,
             macAddress,
-            ip,
+            ipAddress: ip,
             institution,
         }
 
@@ -73,8 +73,6 @@ router.post('/assets', async (req,res)=>{
                 ram: computerDetails.memory,
                 storage: computerDetails.storage,
                 operatingSystem: computerDetails.os,
-                ipAddress: computerDetails.ipAddress,
-                macAddress: computerDetails.macAddress
             };
 
         } else if (type === 'Printer') {
@@ -91,8 +89,6 @@ router.post('/assets', async (req,res)=>{
                 model: printerDetails.model,
                 tonerModel: printerDetails.toner,
                 printColour: printerDetails.colour,
-                ipAddress: printerDetails.ipAddress,
-                macAddress: printerDetails.macAddress
             }
         }
 

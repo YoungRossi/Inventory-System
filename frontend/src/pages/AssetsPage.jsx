@@ -12,6 +12,7 @@ import{ toast } from 'sonner'
 
 export function AssetsPage (){
     const [isComputer, setIsComputer] = useState(true)
+    const [refreshAssets, setRefreshAssets] = useState(0);
     const [newDeviceData, setNewDeviceData] = useState({
         type:'Computer',
         assetTag: '',
@@ -137,7 +138,8 @@ export function AssetsPage (){
         if (response.status === 201) {
             toast.success(response.data.message);
 
-            console.log('Registered Asset:', response.data.asset);
+            console.log('Registered Asset:', response.data.asset)
+             setRefreshAssets(prev => prev + 1)
         }
 
     } catch (err) {
@@ -161,10 +163,10 @@ export function AssetsPage (){
                 <NavBar/>
                 <div id="ctnContainer" className="flex-1 grid grid-cols-1 md:grid-cols-[minmax(0,25fr)_minmax(0,50fr)_minmax(0,25fr)] content-start items-stretc ml-3 gap-3">
                     <div id="leftContainer" className="bg-blue-100 w-full min-h-full mt-2">
-                        <DeviceList/>
+                        <DeviceList refreshAssets={refreshAssets}/>
                     </div>
 
-                    <div id="middleContainer" className="bg-white rounded-x-lg content-start p-3">
+                    <div id="middleContainer" className="bg-white rounded-lg content-start p-3 mt-2">
                         <form
                             onSubmit={handleSubmit}
                             className="grid grid-rows-[auto_auto_auto] gap-3"
