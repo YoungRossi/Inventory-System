@@ -1,12 +1,13 @@
 
 import { InputField } from "../assetsPage/InputField";
 import { DeviceCard } from "../devices/DeviceCard";
+import { DeviceListModal } from "../modals/DeviceListModal";
 
 import { TbDatabaseSearch } from "react-icons/tb";
-import { PiDesktopTower, PiPrinter } from "react-icons/pi";
+import { PiDesktopTower, PiPrinter, PiLaptop } from "react-icons/pi";
 import { RiNetworkFill } from "react-icons/ri";
 import { MdOutlineTabletMac } from "react-icons/md";
-import { FaLaptop, FaTags} from "react-icons/fa";
+import { FaLaptop, FaTags, FaTabletAlt} from "react-icons/fa";
 import { BsDatabaseAdd } from "react-icons/bs";
 import { VscCloseAll } from "react-icons/vsc";
 import { TfiPrinter } from "react-icons/tfi"
@@ -21,7 +22,8 @@ import { ImBarcode } from "react-icons/im";
 
 
 export function DeviceList({ refreshAssets }) {
-
+    const [showModal, setShowModal] = useState(false)
+    const [modalData, setModalData] = useState({})
     const [searchText, setSearchText] = useState("");
     const [selectedType, setSelectedType] = useState("All");
     const [assets, setAssets] = useState([]);
@@ -105,11 +107,19 @@ export function DeviceList({ refreshAssets }) {
 
     }, [assets, searchText, selectedType]);
 
+    function showAssetDetails(asset){
+        setModalData(asset)
+        setShowModal(true)
+
+    }
+
     return (
+
+        
         <div
             className=""
         >
-
+                {showModal && <DeviceListModal modalData={modalData} setShowModal={setShowModal} />}
             <div
                 className="flex flex-col bg-white rounded-lg shadow-xlh-[120vh] max-h-150 min-h-150"
             >
@@ -192,12 +202,25 @@ export function DeviceList({ refreshAssets }) {
 
                                     return (
                                         <div key={asset._id }
-                                            className="border border-gray-200 h-13 rounded-md flex flex-col gap-1.5 shadow-lg shadow-gray-400 bg-white
+                                            onClick={() => showAssetDetails(asset)}
+                                            className="cursor-pointer border border-gray-200 h-13 rounded-md flex flex-col gap-1.5 shadow-lg shadow-gray-400 bg-white
                                             hover:scale-102"
                                         >
                                             <div className="flex leading-tight gap-1 mx-1 mt-1 rounded-b-md">
                                                 <span className="p-0.5 rounded-md">
-                                                        {asset.type === "Computer" ? <PiDesktopTower className="text-[30px] text-black"/> : <PiPrinter className="text-[23px] text-black"/>}
+                                                        {asset.type === "Computer" ? (
+                                                            details.formFactor === "Desktop" ? (
+                                                                <PiDesktopTower className="text-[30px] text-black" />
+                                                            ) : details.formFactor === "Laptop" ? (
+                                                                <PiLaptop className="text-[30px] text-black" />
+                                                            ) : details.formFactor === "Tablet" ? (
+                                                                <FaTabletAlt className="text-[30px] text-black" />
+                                                            ) : (
+                                                                <PiDesktopTower className="text-[30px] text-black" />
+                                                            )
+                                                        ) : (
+                                                            <PiPrinter className="text-[23px] text-black" />
+                                                        )}
                                                 </span>
                                                 
                                                 <div className="text-[9px]">
