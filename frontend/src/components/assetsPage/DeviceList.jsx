@@ -161,34 +161,34 @@ export function DeviceList({ refreshAssets }) {
                     <div className="flex h-8 gap-5 w-full items-center justify-center bg-blue-100 border-b border-gray-200">
                             <button
                             onClick={() => displayItems("All")}
-                            className={`flex border rounded-4xl font-medium text-xs h-6 items-center gap-1 px-2   ${
+                            className={`flex border rounded-lg font-medium text-xs h-6 items-center gap-1 px-2   ${
                                 selectedType === "All" ? "bg-blue-400 text-white border-blue-200 hover:scale-100 cursor-default" :
                                  "bg-white border-gray-200 text-blue-400 hover:bg-blue-400 hover:text-white hover:border-blue-400 cursor-pointer"
                             }`}
                         >
-                            All
+                            All <p className={selectedType === "All" && "rounded-2xl bg-white text-blue-500 px-1 text-[11px]"}>{selectedType === "All" && assetsListData.length}</p>
                         </button>
                        
                             <button
                             onClick={() => displayItems("Computer")}
-                            className={`flex border rounded-4xl font-medium text-xs h-6 items-center gap-1 px-2  ${
+                            className={`flex border rounded-lg font-medium text-xs h-6 items-center gap-1 px-2  ${
                                 selectedType === "Computer" ? "bg-blue-400 text-white border-blue-200 hover:scale-100 cursor-default" :
                                  "bg-white border-gray-200 text-blue-400 hover:bg-blue-400 hover:text-white hover:border-blue-400 cursor-pointer"
                             }`}
                         >
                             <PiDesktopTower className="text-[20px]" />
-                            Computer
+                            Computer <p className={selectedType === "Computer" && "rounded-2xl bg-white text-blue-500 px-1 text-[11px]"}>{selectedType === "Computer" && assetsListData.length}</p>
                         </button>
                         
                         <button
                             onClick={() => displayItems("Printer")}
-                            className={`flex border rounded-4xl font-medium text-xs h-6 items-center gap-1 px-2 ${
+                            className={`flex border rounded-lg font-medium text-xs h-6 items-center gap-1 px-2 ${
                                 selectedType === "Printer" ? "bg-blue-400 text-white border-blue-200 hover:scale-100 cursor-default" :
                                  "bg-white border-gray-200 text-blue-400 hover:bg-blue-400 hover:text-white hover:border-blue-400 cursor-pointer"
                             } `}
                         >
                             <TfiPrinter className="text-[14px] items-center" />
-                            Printers
+                            Printers <p className={selectedType === "Printer" && "rounded-4xl bg-white text-blue-500 px-1 text-[11px] justify-center items-center"}>{selectedType === "Printer" && assetsListData.length}</p>
                         </button>
                     </div>
 
@@ -204,7 +204,7 @@ export function DeviceList({ refreshAssets }) {
                                         <div key={asset._id }
                                             onClick={() => showAssetDetails(asset)}
                                             className="cursor-pointer border border-gray-200 h-13 rounded-md flex flex-col gap-1.5 shadow-lg shadow-gray-400 bg-white
-                                            hover:scale-102"
+                                            hover:scale-102 "
                                         >
                                             <div className="flex leading-tight gap-1 mx-1 mt-1 rounded-b-md">
                                                 <span className="p-0.5 rounded-md">
