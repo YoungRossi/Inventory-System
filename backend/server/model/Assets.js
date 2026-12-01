@@ -6,7 +6,7 @@ const computerDetailsSchema = new mongoose.Schema({
     model: { type: String, required: true, trim: true },
     manufacturer: { type: String, required: true, trim: true },
     processor: { type: String, trim: true },
-    memory: { type: String, trim: true },
+    ram: { type: String, trim: true },
     storage: { type: String, trim: true },
     operatingSystem: { type: String, trim: true },
     macAddress: { type: String, trim: true, uppercase: true }
