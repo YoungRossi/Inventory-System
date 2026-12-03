@@ -13,6 +13,10 @@ import { VscCloseAll } from "react-icons/vsc";
 import { TfiPrinter } from "react-icons/tfi"
 import { Hp } from '@thesvg/react'
 import { IoBarcodeSharp } from "react-icons/io5"
+import DesktopIcon from '../../assets/Workstation.png'
+import PrinterIcon from '../../assets/Print.png'
+import LaptopIcon from '../../assets/LaptopIcon.png'
+
 
 
 
@@ -206,20 +210,20 @@ export function DeviceList({ refreshAssets }) {
                                             className="cursor-pointer border border-gray-200 h-13 rounded-md flex flex-col gap-1.5 shadow-lg shadow-gray-400 bg-white
                                             hover:scale-102 "
                                         >
-                                            <div className="flex leading-tight gap-1 mx-1 mt-1 rounded-b-md">
-                                                <span className="p-0.5 rounded-md">
+                                            <div className="flex leading-tight gap-1 mx-1 mt-1 rounded-b-md items-center">
+                                                <span className=" p-0.5 rounded justify-center bg-blue-50">
                                                         {asset.type === "Computer" ? (
                                                             details.formFactor === "Desktop" ? (
-                                                                <PiDesktopTower className="text-[30px] text-black" />
+                                                                <img src={DesktopIcon} className="w-8 h-8" />
                                                             ) : details.formFactor === "Laptop" ? (
-                                                                <PiLaptop className="text-[30px] text-black" />
+                                                                <img src={LaptopIcon} className="w-6 h-6" />
                                                             ) : details.formFactor === "Tablet" ? (
                                                                 <FaTabletAlt className="text-[30px] text-black" />
                                                             ) : (
                                                                 <PiDesktopTower className="text-[30px] text-black" />
                                                             )
                                                         ) : (
-                                                            <PiPrinter className="text-[23px] text-black" />
+                                                            <img src={PrinterIcon} className="w-8 h-8" />
                                                         )}
                                                 </span>
                                                 
