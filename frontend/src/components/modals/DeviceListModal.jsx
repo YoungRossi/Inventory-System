@@ -7,6 +7,10 @@ import { BsCpuFill } from "react-icons/bs"
 import { PiDesktopTowerBold } from "react-icons/pi"
 import { IoDesktop } from "react-icons/io5"
 
+import CpuIcon from '../../assets/CpuIcon.png'
+import NetworkCardIcon from '../../assets/NetworkCardIcon.png'
+import MotherboardIcon from '../../assets/MotherboardIcon.png'
+
 export function DeviceListModal({ modalData, setShowModal }){
     const details = modalData.type === "Computer"
                 ? modalData.computerDetails
@@ -21,7 +25,7 @@ export function DeviceListModal({ modalData, setShowModal }){
 
             <div
                 className="flex flex-col bg-white  w-[90vw] max-w-150
-                h-[75vh] max-h-125 min-h-100 rounded-x-lg rounded-b-lg shadow-xl border-t-4 border-t-blue-500"
+                h-[75vh] max-h-125 min-h-100 rounded-lg shadow-xl border-t-4 border-t-blue-500"
                 onClick={(e) => e.stopPropagation()}
             >
 
@@ -48,16 +52,33 @@ export function DeviceListModal({ modalData, setShowModal }){
            
                     
                 </div>
+                    <div id='mainDetailsBdy' className='flex flex-col w-full h-full p-2 gap-2'>
 
-                <div className='p-2 grid grid-cols-4 gap-2'>
-                    <AssetDetail title="CPU" name={details.processor} icon={BsCpuFill}/>
-                    <AssetDetail title="RAM" name="Intel i5" icon={BsCpuFill}/>
-                    <AssetDetail title="Storage" name={details.storage} icon={BsCpuFill}/>
-                    <AssetDetail title="Operating System" name={details.operatingSystem} icon={BsCpuFill}/>
-                    <AssetDetail title="Ip Address" name={modalData.ipAddress} icon={BsCpuFill}/>
-                    <AssetDetail title="MAC Address" name={modalData.macAddress} icon={BsCpuFill}/>
+                        <div id='networkSection' className='flex flex-col gap-1 bg-blue-100 rounded-lg p-2 shadow-lg shadow-gray-500'>
+                            <div className='flex gap-1'>
+                                <img src={NetworkCardIcon} className='w-6 h-6'/>
+                                <p className='text-black text-[15px] font-medium'>Network Details</p>
+                            </div>
+                            <div className='p-2 grid md:grid-cols-3 sm:grid-cols-2'>
+                                <AssetDetail title="CPU" name={details.processor} icon={CpuIcon}/>
+                                <AssetDetail title="RAM" name="Intel i5" icon={BsCpuFill}/>
+                                <AssetDetail title="Storage" name={details.storage} icon={BsCpuFill}/>
+                            </div>
+                        </div>
+
+                        <div id='hardwareSection' className='flex flex-col gap-1 bg-blue-100 rounded-lg p-2 shadow-lg shadow-gray-500'>
+                            <div className='flex gap-1'>
+                                <img src={MotherboardIcon} className='w-6 h-6'/>
+                                <p className='text-black text-[15px] font-medium'>Hardware Details</p>
+                            </div>
+                            <div className='p-2 grid md:grid-cols-4 sm:grid-cols-2'>
+                                <AssetDetail title="CPU" name={details.processor} icon={CpuIcon}/>
+                                <AssetDetail title="RAM" name="Intel i5" icon={BsCpuFill}/>
+                                <AssetDetail title="Storage" name={details.storage} icon={BsCpuFill}/>                              </div>
+                            </div>
+                        
+                    </div>
                     
-                </div>
 
             </div>
 
