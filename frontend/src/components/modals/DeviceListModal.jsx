@@ -24,20 +24,19 @@ export function DeviceListModal({ modalData, setShowModal }){
         >
 
             <div
-                className="flex flex-col bg-white  w-[90vw] max-w-150
-                h-[75vh] max-h-125 min-h-100 rounded-lg shadow-xl border-t-4 border-t-blue-500"
+                className="flex flex-col bg-white w-2/4
+                h-3/4 rounded-lg shadow-xl border-t-4 border-t-blue-500"
                 onClick={(e) => e.stopPropagation()}
             >
 
                 <div id="modalHeader" className="flex py-1.5 pl-1.5 gap-2 border-b border-b-gray-300">
                     
                         <div id='imgCtnr'>
-                            <img src={computerType} className="w-20 h-20"/>
-                            
+                            <img src={computerType} className="w-15 h-15"/>
                         </div>
 
                         <div className='flex flex-col mt-1.5 gap-1'>
-                            <p className='font-bold text-black leading-tight underline underline-offset-2'>{details.manufacturer} {details.model}</p>
+                            <p className='font-bold text-black text-[16px] leading-tight underline underline-offset-2'>{details.manufacturer} {details.model}</p>
                                 {modalData.type === 'Computer' && <p className='italic text-[15px] text-black leading-tight'>{modalData.computerName}</p>}
 
                             <div className='flex gap-1'>
@@ -49,12 +48,11 @@ export function DeviceListModal({ modalData, setShowModal }){
                         <div>
 
                         </div>
-           
-                    
                 </div>
-                    <div id='mainDetailsBdy' className='flex flex-col w-full h-full p-2 gap-2'>
 
-                        <div id='networkSection' className='flex flex-col gap-1 bg-blue-100 rounded-lg p-2 shadow-lg shadow-gray-500'>
+                    <div id='mainDetailsBdy' className='flex flex-col w-full h-full px-4 py-2 gap-2 items-center'>
+
+                        <div id='networkSection' className='flex flex-col gap-1 w-full h-1/4 bg-blue-50 rounded-lg p-2 shadow-md shadow-gray-500'>
                             <div className='flex gap-1'>
                                 <img src={NetworkCardIcon} className='w-6 h-6'/>
                                 <p className='text-black text-[15px] font-medium'>Network Details</p>
@@ -66,7 +64,7 @@ export function DeviceListModal({ modalData, setShowModal }){
                             </div>
                         </div>
 
-                        <div id='hardwareSection' className='flex flex-col gap-1 bg-blue-100 rounded-lg p-2 shadow-lg shadow-gray-500'>
+                        <div id='hardwareSection' className='flex flex-col gap-1 bg-blue-50 rounded-lg p-2 shadow-lg shadow-gray-500'>
                             <div className='flex gap-1'>
                                 <img src={MotherboardIcon} className='w-6 h-6'/>
                                 <p className='text-black text-[15px] font-medium'>Hardware Details</p>
