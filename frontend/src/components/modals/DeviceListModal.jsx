@@ -24,8 +24,8 @@ export function DeviceListModal({ modalData, setShowModal }){
         >
 
             <div
-                className="flex flex-col bg-white  w-[90vw] max-w-150
-                h-[75vh] max-h-125 min-h-100 rounded-lg shadow-xl border-t-4 border-t-blue-500"
+                className="flex flex-col bg-blue-50 w-[90vw] max-w-150
+                h-[75vh] max-h-125 min-h-100 rounded-lg shadow-xl shadow-gray-800"
                 onClick={(e) => e.stopPropagation()}
             >
 
@@ -33,7 +33,6 @@ export function DeviceListModal({ modalData, setShowModal }){
                     
                         <div id='imgCtnr'>
                             <img src={computerType} className="w-20 h-20"/>
-                            
                         </div>
 
                         <div className='flex flex-col mt-1.5 gap-1'>
@@ -52,11 +51,11 @@ export function DeviceListModal({ modalData, setShowModal }){
            
                     
                 </div>
-                    <div id='mainDetailsBdy' className='flex flex-col w-full h-full p-2 gap-2'>
+                    <div id='mainDetailsBdy' className='flex flex-col w-full h-full p-4 gap-3'>
 
-                        <div id='networkSection' className='flex flex-col gap-1 bg-blue-100 rounded-lg p-2 shadow-lg shadow-gray-500'>
+                        <div id='networkSection' className='flex flex-col bg-white rounded-lg p-2 shadow-lg shadow-gray-500 border-t-4 border-t-blue-500'>
                             <div className='flex gap-1'>
-                                <img src={NetworkCardIcon} className='w-6 h-6'/>
+                                <img src={NetworkCardIcon} className='w-[5%] h-full'/>
                                 <p className='text-black text-[15px] font-medium'>Network Details</p>
                             </div>
                             <div className='p-2 grid md:grid-cols-3 sm:grid-cols-2'>
@@ -66,16 +65,29 @@ export function DeviceListModal({ modalData, setShowModal }){
                             </div>
                         </div>
 
-                        <div id='hardwareSection' className='flex flex-col gap-1 bg-blue-100 rounded-lg p-2 shadow-lg shadow-gray-500'>
+                        <div id='hardwareSection' className='flex flex-col gap-1 bg-white rounded-lg p-2 shadow-lg shadow-gray-500 border-t-4 border-t-blue-500'>
                             <div className='flex gap-1'>
-                                <img src={MotherboardIcon} className='w-6 h-6'/>
+                                <img src={MotherboardIcon} className='w-[4.5%] h-full'/>
                                 <p className='text-black text-[15px] font-medium'>Hardware Details</p>
                             </div>
                             <div className='p-2 grid md:grid-cols-4 sm:grid-cols-2'>
                                 <AssetDetail title="CPU" name={details.processor} icon={CpuIcon}/>
                                 <AssetDetail title="RAM" name="Intel i5" icon={BsCpuFill}/>
-                                <AssetDetail title="Storage" name={details.storage} icon={BsCpuFill}/>                              </div>
+                                <AssetDetail title="Storage" name={details.storage} icon={BsCpuFill}/>      
                             </div>
+                        </div>
+
+                        <div id='hardwareSection' className='flex flex-col gap-1 bg-white rounded-lg p-2 shadow-lg shadow-gray-500 border-t-4 border-t-blue-500'>
+                            <div className='flex gap-1'>
+                                <img src={MotherboardIcon} className='w-[4.5%] h-full'/>
+                                <p className='text-black text-[15px] font-medium'>Assignment Information</p>
+                            </div>
+                            <div className='p-2 grid md:grid-cols-4 sm:grid-cols-2'>
+                                <AssetDetail title="CPU" name={details.processor} icon={CpuIcon}/>
+                                <AssetDetail title="RAM" name="Intel i5" icon={BsCpuFill}/>
+                                <AssetDetail title="Storage" name={details.storage} icon={BsCpuFill}/>      
+                            </div>
+                        </div>
                         
                     </div>
                     
