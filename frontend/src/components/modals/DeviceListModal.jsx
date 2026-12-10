@@ -51,7 +51,8 @@ export function DeviceListModal({ modalData, setShowModal }){
            
                     
                 </div>
-                    <div id='mainDetailsBdy' className='flex flex-col w-full h-full p-4 gap-3'>
+                    <div id='mainDetailsBdy' className='flex-1 min-h-0 overflow-y-auto
+                    overflow-x-hidden w-full p-4 space-y-4'>
 
                         <div id='networkSection' className='flex flex-col bg-white rounded-lg p-2 shadow-lg shadow-gray-500 border-t-4 border-t-blue-500'>
                             <div className='flex gap-1'>
@@ -59,9 +60,9 @@ export function DeviceListModal({ modalData, setShowModal }){
                                 <p className='text-black text-[15px] font-medium'>Network Details</p>
                             </div>
                             <div className='p-2 grid md:grid-cols-3 sm:grid-cols-2'>
-                                <AssetDetail title="CPU" name={details.processor} icon={CpuIcon}/>
-                                <AssetDetail title="RAM" name="Intel i5" icon={BsCpuFill}/>
-                                <AssetDetail title="Storage" name={details.storage} icon={BsCpuFill}/>
+                                <AssetDetail title="Ip Address" name={modalData.ipAddress} icon={CpuIcon}/>
+                                <AssetDetail title="Mac Address" name={modalData.macAddress} icon={BsCpuFill}/>
+                                
                             </div>
                         </div>
 
@@ -72,8 +73,9 @@ export function DeviceListModal({ modalData, setShowModal }){
                             </div>
                             <div className='p-2 grid md:grid-cols-4 sm:grid-cols-2'>
                                 <AssetDetail title="CPU" name={details.processor} icon={CpuIcon}/>
-                                <AssetDetail title="RAM" name="Intel i5" icon={BsCpuFill}/>
+                                <AssetDetail title="RAM" name={details.ram} icon={BsCpuFill}/>
                                 <AssetDetail title="Storage" name={details.storage} icon={BsCpuFill}/>      
+                                <AssetDetail title="Operating System" name={details.operatingSystem} icon={BsCpuFill}/>      
                             </div>
                         </div>
 
@@ -82,10 +84,10 @@ export function DeviceListModal({ modalData, setShowModal }){
                                 <img src={MotherboardIcon} className='w-[4.5%] h-full'/>
                                 <p className='text-black text-[15px] font-medium'>Assignment Information</p>
                             </div>
-                            <div className='p-2 grid md:grid-cols-4 sm:grid-cols-2'>
-                                <AssetDetail title="CPU" name={details.processor} icon={CpuIcon}/>
-                                <AssetDetail title="RAM" name="Intel i5" icon={BsCpuFill}/>
-                                <AssetDetail title="Storage" name={details.storage} icon={BsCpuFill}/>      
+                            <div className='p-2 grid md:grid-cols-3 sm:grid-cols-2'>
+                                <AssetDetail title="Assigned User" name={modalData.assignedUser} icon={CpuIcon}/>
+                                <AssetDetail title="Institution" name={modalData.institution} icon={BsCpuFill}/>
+                                <AssetDetail title="Department" name={modalData.department} icon={BsCpuFill}/>      
                             </div>
                         </div>
                         
