@@ -75,8 +75,8 @@ export function DeviceListModal({ modalData, setShowModal }){
                                 <p className='text-black text-[15px] font-medium'>Network Details</p>
                             </div>
                             <div className='p-2 grid md:grid-cols-3 bg-white sm:grid-cols-2 rounded-lg'>
-                                <AssetDetail title="Ip Address" name={modalData.ipAddress} icon={EthernetPortIcon}/>
-                                <AssetDetail title="Mac Address" name={modalData.macAddress} icon={NetworkCardIcon}/>
+                                <AssetDetail title="IP ADDRESS" name={modalData.ipAddress} icon={EthernetPortIcon}/>
+                                <AssetDetail title="MAC ADDRESS" name={modalData.macAddress} icon={NetworkCardIcon}/>
                                 
                             </div>
                         </div>
@@ -89,7 +89,7 @@ export function DeviceListModal({ modalData, setShowModal }){
                             <div className='p-2 grid md:grid-cols-4 sm:grid-cols-2 bg-white rounded-md'>
                                 <AssetDetail title="CPU" name={details.processor} icon={CpuIcon}/>
                                 <AssetDetail title="RAM" name={details.ram} icon={RamIcon}/>
-                                <AssetDetail title="Storage" name={details.storage} icon={StorageIcon}/>      
+                                <AssetDetail title="STORAGE" name={details.storage} icon={StorageIcon}/>      
                                 <AssetDetail title="OS" name={details.operatingSystem} icon={OperatingSystemIcon}/>      
                             </div>
                         </div>
